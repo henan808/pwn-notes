@@ -122,31 +122,47 @@ npm run watch               # 或者挂着监听，笔记一保存就自动发�
 > 想撤销本机授权：GitHub → **Settings → Applications → Authorized OAuth Apps → GitHub CLI → Revoke**。
 > 若你想本地手动 `hexo deploy`，再在 `_config.yml` 里放开 `deploy` 段并填 SSH 地址。
 
-## 只在 Typora 记笔记（零操作）
+## 手动发布（默认，不自动更新）
 
 `D:\笔记\` 下目前只接入 **2 份** Typora 笔记（`notes-sources.json` 里 `enabled: true`）：
-`pwn题目.md`（按 H1 拆成 12 篇）和 `汇编语言：.md`（按 H1 拆成 2 篇），共 14 篇文章。
-图片统一放 `source/images/notes/`，只保留这 2 份笔记用到的截图。
+`pwn题目.md` 和 `汇编语言：.md`（按 H1 拆篇）。图片统一放 `source/images/notes/`。
+其余 4 份（`MISC.md`、`1.rop…md`、`函数.md`、`实验1_模板.md`）已设为 `enabled: false`，不展示；
+想重新上线，把 `enabled` 改回 `true` 再发布一次即可。
 
-其余 4 份（`MISC.md`、`1.rop…md`、`函数.md`、`实验1_模板.md`）已设为 `enabled: false`：
-对应的暂存副本、文章和图片都不再展示，也不会被监听。想重新上线，把对应 `enabled`
-改回 `true` 再跑一次 `npm run sync -- --prune` 即可。
+**默认不会自动更新**：开机自启已关闭，没有后台监听进程。保存笔记后需要你手动跑一次：
 
-**你什么都不用敲**：开机时 Windows「启动」文件夹里的 `PwnNotes-AutoSync.vbs` 会静默拉起
-`tools/watch_notes.py`，它监听这些 Typora 原稿；Ctrl+S 保存后静默 30 秒，
-自动 `同步 → 提交 → push`，Actions 约 1 分钟后把新内容发到博客。
+> ### 双击 `tools/publish_now.bat`  ← 就用这个
+>
+> 会打开一个窗口显示每一步结果，跑完按任意键关闭。
 
-- 想立刻启动/重启监听：双击项目里的 `tools/autosync.vbs`（重复运行会自动退出，不会起两个进程）。
-- 想暂时停掉：在任务管理器里结束对应的 `pythonw.exe` 进程。
-- 想取消开机自启：删除 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\PwnNotes-AutoSync.vbs`。
-- 想改监听范围：编辑 `notes-sources.json` 的 `enabled`，保存后监听会自动重载配置。
-- 发布失败（网络波动、凭据临时失效）会 **60 秒起自动重试**（最长 5 分钟一次），不需要再改一次笔记；
-  开机启动也会先自检同步一次，兜住监听没运行期间的改动。每次结果写在 `tools/autosync.log`
-  （已被 `.gitignore` 忽略，不会进仓库）；想看实时输出就前台跑 `npm run watch`。
-- 手动兜底（需要时）：`npm run sync:dry` / `npm run sync -- --prune` / `npm run publish -- --prune --push` / `npm run watch`。
+等价命令（在项目目录的终端里）：
 
-> 注意：自动发布会把保存的笔记**直接公开**到博客。写草稿时可以先在 `notes-sources.json`
-> 里把对应源改成 `enabled: false`，或改用 `npm run watch -- --no-push` 只提交不推送。
+```bash
+npm run publish -- --prune --push
+# 或者
+python tools/publish.py --prune --push
+```
+
+脚本依次做：`sync_notes.py` 同步两份笔记（含新增截图、自动 front matter、清理下架源）
+→ `git commit` → `git push` → GitHub Actions 构建并部署，约 1–2 分钟后网站更新。
+推送用的是本机已配好的 GitHub CLI 凭据，不需要密码或 PAT。
+
+其他可选命令：
+
+| 想做什么 | 命令 |
+| --- | --- |
+| 只预览这次会生成/更新哪些文章（不写文件、不提交） | `npm run sync:dry` |
+| 只同步到本地，不发布 | `npm run sync -- --prune` |
+| 提交但先不推送 | `npm run publish -- --prune` |
+| 本地构建验证后再发（需 node） | `npm run publish -- --prune --build --push` |
+
+想恢复自动更新（不推荐）：把
+`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\PwnNotes-AutoSync.vbs.disabled`
+改回 `.vbs` 后缀，下次登录生效；或临时前台跑 `npm run watch`（Ctrl+C 停止）。
+自动监听的日志在 `tools/autosync.log`（不会提交进仓库）。
+
+> 注意：**发布即公开**（仓库是 public）。写草稿时先在 `notes-sources.json` 里把对应源
+> 设为 `enabled: false`，或用 `npm run publish -- --prune` 只提交不推送。
 
 ## 凭据安全（务必看）
 

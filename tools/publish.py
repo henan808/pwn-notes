@@ -15,7 +15,9 @@ push 成功后，GitHub Actions 会自动 build + 部署到 gh-pages，博客就
 """
 import argparse
 import datetime
+import glob
 import os
+import shutil
 import subprocess
 import sys
 
@@ -25,8 +27,33 @@ sys.path.insert(0, HERE)
 import sync_notes  # noqa: E402
 
 
+def find_git():
+    """双击 .bat 时系统 PATH 里可能没有 git（WorkBuddy 用的是 PortableGit）。"""
+    found = shutil.which('git')
+    if found:
+        return found
+    extra = os.environ.get('PWN_NOTES_GIT')
+    if extra and os.path.isfile(extra):
+        return extra
+    patterns = [
+        '?:/Program Files/Git/cmd/git.exe',
+        '?:/Program Files (x86)/Git/cmd/git.exe',
+        '?:/Users/*/AppData/Local/Programs/Git/cmd/git.exe',
+        '?:/*/WorkBuddy/resources/vendor/PortableGit/mingw64/bin/git.exe',
+        '?:/WorkBuddy/resources/vendor/PortableGit/mingw64/bin/git.exe',
+    ]
+    for pat in patterns:
+        for c in glob.glob(pat):
+            if os.path.isfile(c):
+                return c
+    return 'git'
+
+
+GIT = find_git()
+
+
 def git(args, check=True, capture=True):
-    cmd = ['git'] + args
+    cmd = [GIT] + args
     r = subprocess.run(cmd, cwd=ROOT, capture_output=capture, text=True,
                        encoding='utf-8', errors='replace')
     if check and r.returncode != 0:
