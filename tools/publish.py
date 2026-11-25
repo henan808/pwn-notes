@@ -20,6 +20,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -48,7 +49,7 @@ def find_git():
     for pat in patterns:
         for c in glob.glob(pat):
             if os.path.isfile(c):
-                return c
+                return os.path.normpath(c)
     return 'git'
 
 
@@ -139,7 +140,15 @@ def main():
         print('没有 origin 远端。先执行：git remote add origin <仓库地址>', file=sys.stderr)
         return 1
     branch = git(['branch', '--show-current'], check=False).stdout.strip() or 'main'
-    r = git(['push', 'origin', 'HEAD:' + branch], check=False)
+    # 直连 GitHub 偶发 Connection reset，自动重试 3 次，避免用户手动再跑一遍
+    for attempt in range(1, 4):
+        r = git(['push', 'origin', 'HEAD:' + branch], check=False)
+        if r.returncode == 0:
+            print('推送完成，GitHub Actions 将在 1-2 分钟后更新博客。')
+            return 0
+        if attempt < 3:
+            print('第 %d 次推送失败（网络波动），2 秒后重试…' % attempt)
+            time.sleep(2)
     if r.returncode != 0:
         print('推送失败：\n' + (r.stderr or r.stdout or '').strip()[-1200:], file=sys.stderr)
         print('\n提示：GitHub 自 2021 年起不接受账号密码推送，需要 PAT（勾选 repo）或 SSH key；'
