@@ -35,13 +35,16 @@ def find_git():
     extra = os.environ.get('PWN_NOTES_GIT')
     if extra and os.path.isfile(extra):
         return extra
-    patterns = [
-        '?:/Program Files/Git/cmd/git.exe',
-        '?:/Program Files (x86)/Git/cmd/git.exe',
-        '?:/Users/*/AppData/Local/Programs/Git/cmd/git.exe',
-        '?:/*/WorkBuddy/resources/vendor/PortableGit/mingw64/bin/git.exe',
-        '?:/WorkBuddy/resources/vendor/PortableGit/mingw64/bin/git.exe',
-    ]
+    patterns = []
+    for drive in 'CDEFGH':
+        patterns += [
+            drive + ':/Program Files/Git/cmd/git.exe',
+            drive + ':/Program Files (x86)/Git/cmd/git.exe',
+            drive + ':/*/WorkBuddy/resources/vendor/PortableGit/mingw64/bin/git.exe',
+            drive + ':/WorkBuddy/resources/vendor/PortableGit/mingw64/bin/git.exe',
+        ]
+    patterns.append(os.path.expanduser('~') +
+                    '/AppData/Local/Programs/Git/cmd/git.exe')
     for pat in patterns:
         for c in glob.glob(pat):
             if os.path.isfile(c):
