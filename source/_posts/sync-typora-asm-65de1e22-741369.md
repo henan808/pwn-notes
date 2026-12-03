@@ -1,6 +1,6 @@
 ---
 title: "汇编语言："
-date: 2026-11-13 19:13:26
+date: 2026-12-03 12:07:00
 categories:
   - "知识点"
   - "汇编"
@@ -2443,7 +2443,7 @@ int (*__overflow)(FILE *fp, int ch);
 
 之后这个topchunk就进入unsoretdbin中了，（当然看wp时候看到还是需要泄露堆地址和libc地址，这时就需要largebinattack了，largebin的size字段泄露对地址，而unsortedbin中的fd和bk字段泄露的即是mian_area也就是libc地址）
 
-接下来就是unsoretdbinattack 就是修改unsorted bin 的bk指针为io_list_all地址，接下来io_list_all里面就会被写入main_area+88的地址
+接下来就是unsoretdbinattack 就是修改unsorted bin 的bk指针为io_list_all-0X10地址，接下来io_list_all里面就会被写入main_area+88的地址
 
 ![image-20260928174518533](/pwn-notes/images/notes/image-20260928174518533.png)
 
@@ -2505,4 +2505,4 @@ const struct _IO_jump_t _IO_wstrn_jumps attribute_hidden =
 
 [关于house of orange(unsorted bin attack &&FSOP)的学习总结 - ZikH26 - 博客园](https://www.cnblogs.com/ZIKH26/articles/16712469.html)
 
-<!-- sync-hash: efb7563f4dc2c1500b6cf66597aa8ad68d93e2f5626c6210b9b00f038b326e06 -->
+<!-- sync-hash: 214d521186c54aa96af5dda70afd5893e197d34ff9ef06b7f1b65c9958090766 -->
