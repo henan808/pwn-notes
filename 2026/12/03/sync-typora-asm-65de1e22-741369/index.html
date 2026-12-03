@@ -22,7 +22,7 @@
     <meta name="description" content="pwn 汇编语言：1.add    sub  mov  lea  jmp  call  ret  leave  push  pop  xor算术运算： add a,b; &#x3D;&#x3D;  a&#x3D;a+b; sub a,b;&#x3D;&#x3D; a&#x3D;a-b; 数据搬运：eax,ebx都是寄存器 mov a,b;&#x3D;&#x3D; 将右边的值赋给左边，如果右边的">
 <meta property="og:type" content="article">
 <meta property="og:title" content="汇编语言：">
-<meta property="og:url" content="https://henan808.github.io/pwn-notes/2026/11/13/sync-typora-asm-65de1e22-741369/index.html">
+<meta property="og:url" content="https://henan808.github.io/pwn-notes/2026/12/03/sync-typora-asm-65de1e22-741369/index.html">
 <meta property="og:site_name" content="Pwn Notes">
 <meta property="og:description" content="pwn 汇编语言：1.add    sub  mov  lea  jmp  call  ret  leave  push  pop  xor算术运算： add a,b; &#x3D;&#x3D;  a&#x3D;a+b; sub a,b;&#x3D;&#x3D; a&#x3D;a-b; 数据搬运：eax,ebx都是寄存器 mov a,b;&#x3D;&#x3D; 将右边的值赋给左边，如果右边的">
 <meta property="og:locale" content="zh_CN">
@@ -130,15 +130,15 @@
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20260928174518533.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20260928174936848.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20260928175511630.png">
-<meta property="article:published_time" content="2026-11-13T11:13:26.000Z">
-<meta property="article:modified_time" content="2026-11-25T16:29:00.631Z">
+<meta property="article:published_time" content="2026-12-03T04:07:00.000Z">
+<meta property="article:modified_time" content="2026-12-03T04:07:18.205Z">
 <meta property="article:author" content="henan808">
 <meta property="article:tag" content="tcache">
 <meta property="article:tag" content="UAF">
 <meta property="article:tag" content="unlink">
-<meta property="article:tag" content="unsorted-bin">
 <meta property="article:tag" content="double-free">
 <meta property="article:tag" content="fastbin">
+<meta property="article:tag" content="unsorted-bin">
 <meta property="article:tag" content="HouseOfForce">
 <meta property="article:tag" content="one-gadget">
 <meta name="twitter:card" content="summary_large_image">
@@ -431,8 +431,8 @@
     
       <span class="post-meta">
         <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2026-11-13 19:13" pubdate>
-          2026-11-13 19:13
+        <time datetime="2026-12-03 12:07" pubdate>
+          2026-12-03 12:07
         </time>
       </span>
     
@@ -722,7 +722,7 @@
     
       
       
-        <a href="/pwn-notes/2026/11/13/sync-typora-asm-65de1e22-741369/" title="汇编语言："
+        <a href="/pwn-notes/2026/12/03/sync-typora-asm-65de1e22-741369/" title="汇编语言："
            class="list-group-item list-group-item-action
            active">
           <span class="category-post">汇编语言：</span>
@@ -1803,7 +1803,7 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
 <p>没看懂这段payload</p>
 <p>反正就只是知道这段改的是相应的old_top_chunk的相关字节</p>
 <p>之后这个topchunk就进入unsoretdbin中了，（当然看wp时候看到还是需要泄露堆地址和libc地址，这时就需要largebinattack了，largebin的size字段泄露对地址，而unsortedbin中的fd和bk字段泄露的即是mian_area也就是libc地址）</p>
-<p>接下来就是unsoretdbinattack 就是修改unsorted bin 的bk指针为io_list_all地址，接下来io_list_all里面就会被写入main_area+88的地址</p>
+<p>接下来就是unsoretdbinattack 就是修改unsorted bin 的bk指针为io_list_all-0X10地址，接下来io_list_all里面就会被写入main_area+88的地址</p>
 <p><img src="/pwn-notes/images/notes/image-20260928174518533.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20260928174518533"></p>
 <p>当然这里写入的因该是io_list_all-0x10;</p>
 <p>所以下一次再申请堆块的时候，io_list_all就会被写入main_area+88</p>
@@ -1822,7 +1822,7 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
 
 <p>所以最终调用也就是说需要满足的是函数触发条件，第一个结构体中的mode为正，这样才能进入第二个，然后smallbin堆溢出修改第二个结构体中的先关参数，再伪造我们创建的假的vtable表，里面放入我们构造的system函数，之后flag再填入我们需要的参数，最后触发。</p>
 <p><a target="_blank" rel="noopener" href="https://www.cnblogs.com/ZIKH26/articles/16712469.html">关于house of orange(unsorted bin attack &amp;&amp;FSOP)的学习总结 - ZikH26 - 博客园</a></p>
-<!-- sync-hash: efb7563f4dc2c1500b6cf66597aa8ad68d93e2f5626c6210b9b00f038b326e06 -->
+<!-- sync-hash: 214d521186c54aa96af5dda70afd5893e197d34ff9ef06b7f1b65c9958090766 -->
 
                 
               </div>
@@ -1869,11 +1869,11 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
       
         <a href="/pwn-notes/tags/unlink/" class="print-no-link">#unlink</a>
       
-        <a href="/pwn-notes/tags/unsorted-bin/" class="print-no-link">#unsorted-bin</a>
-      
         <a href="/pwn-notes/tags/double-free/" class="print-no-link">#double-free</a>
       
         <a href="/pwn-notes/tags/fastbin/" class="print-no-link">#fastbin</a>
+      
+        <a href="/pwn-notes/tags/unsorted-bin/" class="print-no-link">#unsorted-bin</a>
       
         <a href="/pwn-notes/tags/HouseOfForce/" class="print-no-link">#HouseOfForce</a>
       
@@ -1890,7 +1890,7 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
   <div class="license-box my-3">
     <div class="license-title">
       <div>汇编语言：</div>
-      <div>https://henan808.github.io/pwn-notes/2026/11/13/sync-typora-asm-65de1e22-741369/</div>
+      <div>https://henan808.github.io/pwn-notes/2026/12/03/sync-typora-asm-65de1e22-741369/</div>
     </div>
     <div class="license-meta">
       
@@ -1902,7 +1902,7 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
       
         <div class="license-meta-item license-meta-date">
           <div>发布于</div>
-          <div>2026年11月13日</div>
+          <div>2026年12月3日</div>
         </div>
       
       
@@ -1946,18 +1946,12 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/pwn-notes/2026/11/25/sync-typora-pwn-hitcon2018childrentcache-off-by-null-b2acde/" title="hitcon2018childrentcache（off by null）">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">hitcon2018childrentcache（off by null）</span>
-                        <span class="visible-mobile">上一篇</span>
-                      </a>
-                    
                   </article>
                   <article class="post-next col-6">
                     
                     
-                      <a href="/pwn-notes/2026/11/13/sync-typora-pwn-0ctf2017babyheap-9d78ba/" title="0ctf2017babyheap">
-                        <span class="hidden-mobile">0ctf2017babyheap</span>
+                      <a href="/pwn-notes/2026/11/25/sync-typora-pwn-how2heap-c67585/" title="HOW2HEAP">
+                        <span class="hidden-mobile">HOW2HEAP</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
