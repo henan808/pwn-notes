@@ -335,6 +335,82 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
+        <a href="/pwn-notes/2026/11/13/sync-typora-pwn-v-n2020-easytheap-8e50cf/" target="_self">
+          [V&amp;N2020 公开赛]easyTHeap（差一步美满）
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/11/13/sync-typora-pwn-v-n2020-easytheap-8e50cf/" target="_self">
+        <div>
+          edit函数  好像是没有限制大小，可以溢出 delete函数：  保护依旧全开，还是应该先泄露libc地址，之后写入 12patchelf --set-interpreter /home/nan/桌面/pwn/2.27-3ubuntu1_amd64/ld-2.27.so ./pwnpatchelf --set-rpath /home/nan/桌面/pwn/2.27-3ubuntu1_amd
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-11-13 19:08" pubdate>
+              2026-11-13
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/" class="category-chain-item">题目复现</a>
+  
+  
+    <span>></span>
+    
+  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/V-N/" class="category-chain-item">V&amp;N</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/pwn-notes/tags/tcache/">#tcache</a>
+            
+              <a href="/pwn-notes/tags/double-free/">#double-free</a>
+            
+              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
+            
+              <a href="/pwn-notes/tags/malloc-hook/">#malloc-hook</a>
+            
+              <a href="/pwn-notes/tags/%E5%A0%86%E9%A3%8E%E6%B0%B4/">#堆风水</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
         <a href="/pwn-notes/2026/11/13/sync-typora-pwn-1-uaf-a9fd52/" target="_self">
           1.UAF
         </a>
@@ -389,13 +465,13 @@
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/pwn-notes/tags/UAF/">#UAF</a>
-            
               <a href="/pwn-notes/tags/glibc2-23/">#glibc2.23</a>
             
-              <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
+              <a href="/pwn-notes/tags/UAF/">#UAF</a>
             
               <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
+            
+              <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
             
           </div>
         
@@ -593,74 +669,6 @@
             <i class="iconfont icon-tags"></i>
             
               <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/pwn-notes/2026/11/13/sync-typora-pwn-hitcontrainingmagicheap-5861ae/" target="_self">
-          hitcontrainingmagicheap
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/11/13/sync-typora-pwn-hitcontrainingmagicheap-5861ae/" target="_self">
-        <div>
-          找的一道unsoretdbin攻击的题目  检查保护，虽然现在还不知道堆题检查保护有什么用  主要函数  后门函数，只需要将  所以先依靠前面的漏洞点修改magic的值，之后再次4869就可以  creat函数  edit函数  delete函数 只是看到没有uaf，指针被清零 倒是觉得edit函数存在堆溢出 倒是可以连续申请，释放一个，之后堆溢出修改bk指针，为magic-0x10 之后ma
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-11-13 19:08" pubdate>
-              2026-11-13
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/" class="category-chain-item">题目复现</a>
-  
-  
-    <span>></span>
-    
-  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/HITCON/" class="category-chain-item">HITCON</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
             
           </div>
         
@@ -937,11 +945,11 @@
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
+              <a href="/pwn-notes/tags/glibc2-23/">#glibc2.23</a>
+            
               <a href="/pwn-notes/tags/glibc2-27/">#glibc2.27</a>
             
               <a href="/pwn-notes/tags/tcache/">#tcache</a>
-            
-              <a href="/pwn-notes/tags/glibc2-23/">#glibc2.23</a>
             
               <a href="/pwn-notes/tags/request2size/">#request2size</a>
             
