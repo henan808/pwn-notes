@@ -1,10 +1,10 @@
 ---
 title: "hitcontrainingmagicheap"
-date: 2026-11-13 19:08:04
+date: 2026-12-04 10:23:12
 categories:
   - "题目复现"
   - "HITCON"
-tags: ["unsorted-bin"]
+tags: ["unsorted-bin", "HouseOfForce"]
 ---
 
 <!-- 本文件由 tools/sync_notes.py 生成，请勿手动编辑；改 notes/ 里的源笔记后重新同步 -->
@@ -25,7 +25,7 @@ tags: ["unsorted-bin"]
 
 ![image-20261014143658412](/pwn-notes/images/notes/image-20261014143658412.png)
 
-所以先依靠前面的漏洞点修改magic的值，之后再次4869就可以
+所以先依靠前面的漏洞点修改magic的值，之后再次4869就可以(啥啊你在，可是那个unsorteddbin只会把一个地方修改成大值)
 
 ![image-20261014143924409](/pwn-notes/images/notes/image-20261014143924409.png)
 
@@ -166,4 +166,20 @@ r.sendlineafter(b':',b'4869')
 r.interactive()
 ```
 
-<!-- sync-hash: 5504abe0970c1513f950f5ca48f466595434378d71bffd365365587aa4dcf214 -->
+可是如果有堆溢出的话，而且pie也是固定的
+
+## house of force
+
+申请0x10大小
+
+magic:0x400c50
+
+old_top=0x602030
+
+target=0x602070
+
+![image-20261129174647057](/pwn-notes/images/notes/image-20261129174647057.png)
+
+malloc_size=0x602068-0x602030-0x20
+
+<!-- sync-hash: fae28bfc99927df055de0beea5820bff46eee024581e11b3498715ca35c35d00 -->

@@ -1,6 +1,6 @@
 ---
 title: "HOW2HEAP"
-date: 2026-11-26 00:24:33
+date: 2026-12-04 10:23:12
 categories:
   - "题目复现"
   - "how2heap"
@@ -1144,8 +1144,6 @@ int winner(char *ptr)
 
 ![image-20261125190132468](/pwn-notes/images/notes/image-20261125190132468.png)
 
-
-
 单链表（lifo）：后进先出
 
 ![image-20261125105056244](/pwn-notes/images/notes/image-20261125105056244.png)
@@ -1202,7 +1200,7 @@ assert ((old_top == initial_top(av) && old_size == 0) ||
 
 ![image-20261125195731200](/pwn-notes/images/notes/image-20261125195731200.png)
 
-之后的top[3]就是bk指针
+之后的top[3]就是bk指针，所以是将那个地址写进了
 
 ![image-20261125195959512](/pwn-notes/images/notes/image-20261125195959512.png)
 
@@ -1212,7 +1210,7 @@ assert ((old_top == initial_top(av) && old_size == 0) ||
 
 ![image-20261125201742610](/pwn-notes/images/notes/image-20261125201742610.png)
 
-之后又修改了topchunk的size大小
+之后又修改了topchunk的size大小，为了进入smallbin
 
 ![image-20261125201814947](/pwn-notes/images/notes/image-20261125201814947.png)
 
@@ -1231,10 +1229,6 @@ assert ((old_top == initial_top(av) && old_size == 0) ||
 ![image-20261126000444189](/pwn-notes/images/notes/image-20261126000444189.png)
 
 也就是说这三个参数的设置就只是为了通过这个if检查，之后的话好进入_IO_OVERFLOW
-
-
-
-
 
 看懵了
 
@@ -1262,4 +1256,18 @@ assert ((old_top == initial_top(av) && old_size == 0) ||
 
 ![image-20261126001548885](/pwn-notes/images/notes/image-20261126001548885.png)
 
-<!-- sync-hash: 7e14e383a71d8d1529e982ec1874a476d1a417a3888b4973b2e3b697cc892d95 -->
+修改io_list_all内容为main_area+0x88
+
+![image-20261128171715700](/pwn-notes/images/notes/image-20261128171715700.png)
+
+Unsortedbin攻击前
+
+![image-20261128172225090](/pwn-notes/images/notes/image-20261128172225090.png)
+
+![image-20261128173825394](/pwn-notes/images/notes/image-20261128173825394.png)
+
+![image-20261128174257086](/pwn-notes/images/notes/image-20261128174257086.png)
+
+![image-20261128174524079](/pwn-notes/images/notes/image-20261128174524079.png)
+
+<!-- sync-hash: 6b23c4e436d701229dc1ce8b1f2033ca9684ca8275db585a9f3fdbd86c245512 -->
