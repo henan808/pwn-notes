@@ -335,15 +335,15 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/pwn-notes/2026/12/03/sync-typora-pwn-hitcontrainingmagicheap-5861ae/" target="_self">
-          hitcontrainingmagicheap
+        <a href="/pwn-notes/2026/12/04/sync-typora-pwn-hitcontrainingbamboobox-1e88c6/" target="_self">
+          hitcontrainingbamboobox
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/12/03/sync-typora-pwn-hitcontrainingmagicheap-5861ae/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/12/04/sync-typora-pwn-hitcontrainingbamboobox-1e88c6/" target="_self">
         <div>
-          找的一道unsoretdbin攻击的题目  检查保护，虽然现在还不知道堆题检查保护有什么用  主要函数  后门函数，只需要将  所以先依靠前面的漏洞点修改magic的值，之后再次4869就可以  creat函数  edit函数  delete函数 只是看到没有uaf，指针被清零 倒是觉得edit函数存在堆溢出 倒是可以连续申请，释放一个，之后堆溢出修改bk指针，为magic-0x10 之后ma
+          house of  force类型的题目   后门函数  show：  add函数：  itemlist 存大小，unk_6020C8 存指向 chunk 的指针 change函数：  这里应该是存在堆溢出，写入的字节数没有限制 remove函数  都清零了 所以malloc.size&#x3D;target-0x20-old_top  申请一个0x20堆块 goodbye:0x4008b1
         </div>
       </a>
 
@@ -351,7 +351,81 @@
         
           <div class="post-meta mr-3">
             <i class="iconfont icon-date"></i>
-            <time datetime="2026-12-04 02:32" pubdate>
+            <time datetime="2026-12-04 10:23" pubdate>
+              2026-12-04
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/" class="category-chain-item">题目复现</a>
+  
+  
+    <span>></span>
+    
+  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/HITCON/" class="category-chain-item">HITCON</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/pwn-notes/tags/glibc2-23/">#glibc2.23</a>
+            
+              <a href="/pwn-notes/tags/unlink/">#unlink</a>
+            
+              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
+            
+              <a href="/pwn-notes/tags/HouseOfForce/">#HouseOfForce</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/pwn-notes/2026/12/04/sync-typora-pwn-hitcontrainingmagicheap-5861ae/" target="_self">
+          hitcontrainingmagicheap
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/12/04/sync-typora-pwn-hitcontrainingmagicheap-5861ae/" target="_self">
+        <div>
+          找的一道unsoretdbin攻击的题目  检查保护，虽然现在还不知道堆题检查保护有什么用  主要函数  后门函数，只需要将  所以先依靠前面的漏洞点修改magic的值，之后再次4869就可以(啥啊你在，可是那个unsorteddbin只会把一个地方修改成大值)  creat函数  edit函数  delete函数 只是看到没有uaf，指针被清零 倒是觉得edit函数存在堆溢出 倒是可以连续申
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-12-04 10:23" pubdate>
               2026-12-04
             </time>
           </div>
@@ -391,6 +465,8 @@
             
               <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
             
+              <a href="/pwn-notes/tags/HouseOfForce/">#HouseOfForce</a>
+            
           </div>
         
       </div>
@@ -403,13 +479,13 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
-        <a href="/pwn-notes/2026/12/03/sync-typora-pwn-how2heap-c67585/" target="_self">
+        <a href="/pwn-notes/2026/12/04/sync-typora-pwn-how2heap-c67585/" target="_self">
           HOW2HEAP
         </a>
       </h2>
 
       
-      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/12/03/sync-typora-pwn-how2heap-c67585/" target="_self">
+      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/12/04/sync-typora-pwn-how2heap-c67585/" target="_self">
         <div>
           2.23（部分）fastbin_dump123456789101112131415161718192021222324252627282930313233343536373839#include &lt;stdio.h&gt;#include &lt;stdlib.h&gt;#include &lt;assert.h&gt;int main()&#123;  fprintf(stderr, &
         </div>
@@ -419,7 +495,7 @@
         
           <div class="post-meta mr-3">
             <i class="iconfont icon-date"></i>
-            <time datetime="2026-12-04 02:32" pubdate>
+            <time datetime="2026-12-04 10:23" pubdate>
               2026-12-04
             </time>
           </div>
@@ -461,11 +537,11 @@
             
               <a href="/pwn-notes/tags/unlink/">#unlink</a>
             
-              <a href="/pwn-notes/tags/double-free/">#double-free</a>
+              <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
             
               <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
             
-              <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
+              <a href="/pwn-notes/tags/double-free/">#double-free</a>
             
               <a href="/pwn-notes/tags/HouseOfSpirit/">#HouseOfSpirit</a>
             
@@ -545,15 +621,15 @@
             
               <a href="/pwn-notes/tags/unlink/">#unlink</a>
             
-              <a href="/pwn-notes/tags/double-free/">#double-free</a>
+              <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
             
               <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
             
-              <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
-            
-              <a href="/pwn-notes/tags/one-gadget/">#one-gadget</a>
+              <a href="/pwn-notes/tags/double-free/">#double-free</a>
             
               <a href="/pwn-notes/tags/HouseOfForce/">#HouseOfForce</a>
+            
+              <a href="/pwn-notes/tags/one-gadget/">#one-gadget</a>
             
           </div>
         
@@ -623,9 +699,9 @@
             
               <a href="/pwn-notes/tags/glibc2-23/">#glibc2.23</a>
             
-              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
-            
               <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
+            
+              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
             
               <a href="/pwn-notes/tags/one-gadget/">#one-gadget</a>
             
@@ -707,9 +783,9 @@
             
               <a href="/pwn-notes/tags/UAF/">#UAF</a>
             
-              <a href="/pwn-notes/tags/double-free/">#double-free</a>
-            
               <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
+            
+              <a href="/pwn-notes/tags/double-free/">#double-free</a>
             
               <a href="/pwn-notes/tags/free-hook/">#free-hook</a>
             
@@ -921,11 +997,11 @@
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
+              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
+            
               <a href="/pwn-notes/tags/double-free/">#double-free</a>
             
               <a href="/pwn-notes/tags/off-by-null/">#off-by-null</a>
-            
-              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
             
           </div>
         
@@ -996,67 +1072,6 @@
               <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
             
           </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/pwn-notes/2026/11/13/sync-typora-pwn-8350d48a-e9e857/" target="_self">
-          单身杯
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/11/13/sync-typora-pwn-8350d48a-e9e857/" target="_self">
-        <div>
-          1.CheckIn保护全开   主流程 然后发现一个函数  这里似乎是触发，输入字符串 这个jmp跳转的地方好像是rax的值，那个read函数不是读取字符数量会存到rax中吗
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-11-13 19:08" pubdate>
-              2026-11-13
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/" class="category-chain-item">题目复现</a>
-  
-  
-    <span>></span>
-    
-  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/%E5%8D%95%E8%BA%AB%E6%9D%AF/" class="category-chain-item">单身杯</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
         
       </div>
     </article>
