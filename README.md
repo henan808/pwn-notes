@@ -147,6 +147,16 @@ python tools/publish.py --prune --push
 → `git commit` → `git push` → GitHub Actions 构建并部署，约 1–2 分钟后网站更新。
 推送用的是本机已配好的 GitHub CLI 凭据，不需要密码或 PAT。
 
+> **推送兜底**：本机 `github.com:443` 的 git 端点有时被网络 reset，导致 `git push` 失败
+> （表现为窗口里连续几次「网络波动，重试」）。脚本会自动改用 `tools/push_via_api.py`
+> 通过 `api.github.com` 提交同样的文件变更——看到「API 兜底推送成功」即为成功，效果等同 push。
+> 它是按文件内容对比的，幂等：内容没变化时会跳过，不会产生多余提交。
+> 想单独验证：`python tools/push_via_api.py --dry` 列出当前本地与远端的差异。
+
+另外已配置一个 **WorkBuddy 定时任务「Pwn 笔记自动发布（每7天）」**：每周五 09:00
+自动执行上面的完整发布流程（含 API 兜底）。也就是说即使你忘了双击脚本，
+最多每 7 天也会同步一次。想改频率或停掉，在 WorkBuddy 的定时任务管理里操作。
+
 其他可选命令：
 
 | 想做什么 | 命令 |
