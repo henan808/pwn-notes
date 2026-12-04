@@ -150,11 +150,17 @@ def main():
             print('第 %d 次推送失败（网络波动），2 秒后重试…' % attempt)
             time.sleep(2)
     if r.returncode != 0:
-        print('推送失败：\n' + (r.stderr or r.stdout or '').strip()[-1200:], file=sys.stderr)
-        print('\n提示：GitHub 自 2021 年起不接受账号密码推送，需要 PAT（勾选 repo）或 SSH key；'
-              '\n      也可以先在网页上建好名为 pwn-notes 的空仓库。'
-              '\n      本地提交已经生成，配好凭据后执行 git push origin %s 即可。' % branch,
-              file=sys.stderr)
+        # git 端点被网络拦截时，改用 GitHub API 兜底推送（api.github.com 通常可达）
+        print('\ngit 推送端点不可达，改用 GitHub API 兜底…')
+        api_script = os.path.join(HERE, 'push_via_api.py')
+        a = subprocess.run([sys.executable, api_script, '-m',
+                            'notes: auto sync %s (API fallback)'
+                            % datetime.datetime.now().strftime('%Y-%m-%d %H:%M')],
+                           cwd=ROOT, text=True, encoding='utf-8', errors='replace')
+        if a.returncode == 0:
+            print('API 兜底推送成功，GitHub Actions 将在 1-2 分钟后更新博客。')
+            return 0
+        print('API 兜底推送也失败。本地提交已生成，请检查网络后重试。', file=sys.stderr)
         return 1
     print('推送完成，GitHub Actions 将在 1-2 分钟后更新博客。')
     return 0
