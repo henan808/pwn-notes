@@ -226,33 +226,6 @@
   
   
   <entry>
-    <title>接收地址</title>
-    <link href="/pwn-notes/2026/11/25/sync-typora-pwn-d0adcf93-b4fe80/"/>
-    <url>/pwn-notes/2026/11/25/sync-typora-pwn-d0adcf93-b4fe80/</url>
-    
-    <content type="html"><![CDATA[<!-- 本文件由 tools/sync_notes.py 生成，请勿手动编辑；改 notes/ 里的源笔记后重新同步 --><!-- sync-source: notes/external/typora-pwn/pwn题目.md#12 --><p><img src="/pwn-notes/images/notes/image-20261118144631002.png" alt="image-20261118144631002"></p><p>下面的一行就是程序输出的内容接下来接收</p><p><img src="/pwn-notes/images/notes/image-20261118144831313.png" alt="image-20261118144831313"></p><p>Int（x,16）</p><p>将接收的字符串转化为整数</p><p><img src="/pwn-notes/images/notes/image-20261118145953395.png" alt="image-20261118145953395"></p><p>接受代码块:</p><p>将接受安空格分开，之后再int(x,16)转化</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs python">parts=p.recvline().split()<br>canary=<span class="hljs-built_in">int</span>(parts[<span class="hljs-number">0</span>],<span class="hljs-number">16</span>)<br>stack=<span class="hljs-built_in">int</span>(parts[<span class="hljs-number">1</span>],<span class="hljs-number">16</span>)<br>laddr=<span class="hljs-built_in">int</span>(parts[<span class="hljs-number">2</span>],<span class="hljs-number">16</span>)<br></code></pre></td></tr></table></figure><!-- sync-hash: 60cdc376da0884c305ef0a9b74404fd7cd1e63643537493e0ca8d643cf7a13a7 -->]]></content>
-    
-    
-    <categories>
-      
-      <category>知识点</category>
-      
-      <category>栈</category>
-      
-    </categories>
-    
-    
-    <tags>
-      
-      <tag>canary</tag>
-      
-    </tags>
-    
-  </entry>
-  
-  
-  
-  <entry>
     <title>easyret2libc</title>
     <link href="/pwn-notes/2026/11/25/sync-typora-pwn-easyret2libc-c37693/"/>
     <url>/pwn-notes/2026/11/25/sync-typora-pwn-easyret2libc-c37693/</url>
@@ -276,6 +249,33 @@
       <tag>canary</tag>
       
       <tag>glibc2.35</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
+    <title>接收地址</title>
+    <link href="/pwn-notes/2026/11/25/sync-typora-pwn-d0adcf93-b4fe80/"/>
+    <url>/pwn-notes/2026/11/25/sync-typora-pwn-d0adcf93-b4fe80/</url>
+    
+    <content type="html"><![CDATA[<!-- 本文件由 tools/sync_notes.py 生成，请勿手动编辑；改 notes/ 里的源笔记后重新同步 --><!-- sync-source: notes/external/typora-pwn/pwn题目.md#12 --><p><img src="/pwn-notes/images/notes/image-20261118144631002.png" alt="image-20261118144631002"></p><p>下面的一行就是程序输出的内容接下来接收</p><p><img src="/pwn-notes/images/notes/image-20261118144831313.png" alt="image-20261118144831313"></p><p>Int（x,16）</p><p>将接收的字符串转化为整数</p><p><img src="/pwn-notes/images/notes/image-20261118145953395.png" alt="image-20261118145953395"></p><p>接受代码块:</p><p>将接受安空格分开，之后再int(x,16)转化</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs python">parts=p.recvline().split()<br>canary=<span class="hljs-built_in">int</span>(parts[<span class="hljs-number">0</span>],<span class="hljs-number">16</span>)<br>stack=<span class="hljs-built_in">int</span>(parts[<span class="hljs-number">1</span>],<span class="hljs-number">16</span>)<br>laddr=<span class="hljs-built_in">int</span>(parts[<span class="hljs-number">2</span>],<span class="hljs-number">16</span>)<br></code></pre></td></tr></table></figure><!-- sync-hash: 60cdc376da0884c305ef0a9b74404fd7cd1e63643537493e0ca8d643cf7a13a7 -->]]></content>
+    
+    
+    <categories>
+      
+      <category>知识点</category>
+      
+      <category>栈</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>canary</tag>
       
     </tags>
     
@@ -416,9 +416,9 @@
     
     <tags>
       
-      <tag>UAF</tag>
-      
       <tag>glibc2.23</tag>
+      
+      <tag>UAF</tag>
       
       <tag>fastbin</tag>
       
@@ -611,11 +611,11 @@
     
     <tags>
       
+      <tag>glibc2.23</tag>
+      
       <tag>glibc2.27</tag>
       
       <tag>tcache</tag>
-      
-      <tag>glibc2.23</tag>
       
       <tag>request2size</tag>
       
