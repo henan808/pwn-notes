@@ -1,6 +1,6 @@
 ---
 title: "汇编语言："
-date: 2026-12-03 12:07:00
+date: 2026-12-11 10:13:53
 categories:
   - "知识点"
   - "汇编"
@@ -520,16 +520,6 @@ linux中一个大的函数库
 本质就是采用了两次leave_ret,
 
 重要的就是，rbp：因为这个可以使的旧的rbp去往新的rbp，接着当rsp到达返回地址（leave_ret）rsp就会去往新的rbp,同时在ret时，pop rip这时rip就会执行当前rsp(s_addr+4)的命令，关键的还有迁移栈的构造。
-
-
-
-
-
-
-
-
-
-
 
 ## shellcode
 
@@ -2305,6 +2295,46 @@ request_size=target_addr-0x20-victim
 
 ### house of lore(需补充)
 
+漏洞本质：bk 被无条件信任，唯一约束是 bck->fd == victim。攻击者只要能同时控制"链尾的 bk"和"目标处的 fd"，就能把任意地址塞进 smallbin 链表。
+
+但是调完之后发现其实在一开始的堆中需要改变其bk之外还需要在你伪造的堆块之后一般是两个堆块，之后就是在里面伪造相关指针了
+
+通过条件：
+
+```c
+victim = last(bin);                              // 取链尾
+bck = victim->bk;                                // ★ 完全信任 bk
+if (bck->fd != victim) error("...corrupted");    // 唯一的检查
+bin->bk = bck;                                   // bck 成为新链尾
+bck->fd = bin;
+```
+
+触发条件：
+
+一开始申请大堆块之后释放的时候进入的是unsoretdbin
+
+但是之后，再次申请大堆块也就是，不属于unsoretdbin中的话，就会被放进smallbin中。
+
+这个时候如果有堆溢出，修改其smallbin中的bk指针就可指向伪造的堆块就可以。
+
+然后就是伪造的两个堆块相互配合就可以
+
+通过就可以了
+
+然后调的那个是栈上的，所以之后栈溢出修改返回地址就可以。
+
+### House of Einherjar 
+
+额，看着好像 就只是修改堆块的pre_size大小和innuse位
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2505,4 +2535,4 @@ const struct _IO_jump_t _IO_wstrn_jumps attribute_hidden =
 
 [关于house of orange(unsorted bin attack &&FSOP)的学习总结 - ZikH26 - 博客园](https://www.cnblogs.com/ZIKH26/articles/16712469.html)
 
-<!-- sync-hash: 214d521186c54aa96af5dda70afd5893e197d34ff9ef06b7f1b65c9958090766 -->
+<!-- sync-hash: 25293694dd1fb95d452e4eaec6259de3884260211a9a5b3d21873378b5e86b54 -->
