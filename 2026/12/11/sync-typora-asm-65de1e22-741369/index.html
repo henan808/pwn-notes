@@ -22,7 +22,7 @@
     <meta name="description" content="pwn 汇编语言：1.add    sub  mov  lea  jmp  call  ret  leave  push  pop  xor算术运算： add a,b; &#x3D;&#x3D;  a&#x3D;a+b; sub a,b;&#x3D;&#x3D; a&#x3D;a-b; 数据搬运：eax,ebx都是寄存器 mov a,b;&#x3D;&#x3D; 将右边的值赋给左边，如果右边的">
 <meta property="og:type" content="article">
 <meta property="og:title" content="汇编语言：">
-<meta property="og:url" content="https://henan808.github.io/pwn-notes/2026/12/03/sync-typora-asm-65de1e22-741369/index.html">
+<meta property="og:url" content="https://henan808.github.io/pwn-notes/2026/12/11/sync-typora-asm-65de1e22-741369/index.html">
 <meta property="og:site_name" content="Pwn Notes">
 <meta property="og:description" content="pwn 汇编语言：1.add    sub  mov  lea  jmp  call  ret  leave  push  pop  xor算术运算： add a,b; &#x3D;&#x3D;  a&#x3D;a+b; sub a,b;&#x3D;&#x3D; a&#x3D;a-b; 数据搬运：eax,ebx都是寄存器 mov a,b;&#x3D;&#x3D; 将右边的值赋给左边，如果右边的">
 <meta property="og:locale" content="zh_CN">
@@ -130,15 +130,15 @@
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20260928174518533.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20260928174936848.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20260928175511630.png">
-<meta property="article:published_time" content="2026-12-03T04:07:00.000Z">
-<meta property="article:modified_time" content="2026-12-04T02:37:28.158Z">
+<meta property="article:published_time" content="2026-12-11T02:13:53.000Z">
+<meta property="article:modified_time" content="2026-12-11T02:16:47.299Z">
 <meta property="article:author" content="henan808">
 <meta property="article:tag" content="tcache">
 <meta property="article:tag" content="UAF">
 <meta property="article:tag" content="unlink">
-<meta property="article:tag" content="double-free">
-<meta property="article:tag" content="unsorted-bin">
 <meta property="article:tag" content="fastbin">
+<meta property="article:tag" content="unsorted-bin">
+<meta property="article:tag" content="double-free">
 <meta property="article:tag" content="HouseOfForce">
 <meta property="article:tag" content="one-gadget">
 <meta name="twitter:card" content="summary_large_image">
@@ -431,8 +431,8 @@
     
       <span class="post-meta">
         <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2026-12-03 12:07" pubdate>
-          2026-12-03 12:07
+        <time datetime="2026-12-11 10:13" pubdate>
+          2026-12-11 10:13
         </time>
       </span>
     
@@ -454,7 +454,7 @@
         
         
         
-          231 分钟
+          236 分钟
         
       </span>
     
@@ -722,7 +722,7 @@
     
       
       
-        <a href="/pwn-notes/2026/12/03/sync-typora-asm-65de1e22-741369/" title="汇编语言："
+        <a href="/pwn-notes/2026/12/11/sync-typora-asm-65de1e22-741369/" title="汇编语言："
            class="list-group-item list-group-item-action
            active">
           <span class="category-post">汇编语言：</span>
@@ -1754,7 +1754,20 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
 <p><img src="/pwn-notes/images/notes/image-20260925165434749.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20260925165434749"></p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs shell">1. 填满 B 的数据区，溢出写 C 的 `prev_size`，改成 `0x200`（A.size+B.size = 0x100+0x100）<br>2. 溢出再写 1 字节，把 C.size 的最低位从 1 → 0，C.size 变成 `0x100`<br><span class="hljs-meta prompt_">&gt; </span><span class="language-bash"></span><br><span class="language-bash">&gt; 现在 glibc 看到 C：PREV_INUSE=0，认为**前面有一个空闲 chunk**，空闲 chunk 大小是 prev_size=0x200</span><br>3. `free(C)`<br>   - glibc：前一个 chunk 空闲，向前合并！<br>   - 计算前 chunk 地址：`C_addr - prev_size = 0x602200 - 0x200 = 0x602000` → 正好是 Chunk A！<br>   - unlink Chunk A，合并 A + C，中间的 B 被包进大空闲块里面。<br>4. 结果：<br><span class="hljs-meta prompt_">&gt; </span><span class="language-bash"></span><br><span class="language-bash">&gt; Chunk B 的指针仍然可用读写，但 B 所在内存已经属于空闲 unsorted bin 块。**堆重叠达成！**</span><br></code></pre></td></tr></table></figure>
 
-<h3 id="house-of-lore-需补充"><a href="#house-of-lore-需补充" class="headerlink" title="house of lore(需补充)"></a>house of lore(需补充)</h3><h3 id="house-of-storm"><a href="#house-of-storm" class="headerlink" title="house of storm"></a>house of storm</h3><p>关注两个地方：unsorted bin和large bin</p>
+<h3 id="house-of-lore-需补充"><a href="#house-of-lore-需补充" class="headerlink" title="house of lore(需补充)"></a>house of lore(需补充)</h3><p>漏洞本质：bk 被无条件信任，唯一约束是 bck-&gt;fd &#x3D;&#x3D; victim。攻击者只要能同时控制”链尾的 bk”和”目标处的 fd”，就能把任意地址塞进 smallbin 链表。</p>
+<p>但是调完之后发现其实在一开始的堆中需要改变其bk之外还需要在你伪造的堆块之后一般是两个堆块，之后就是在里面伪造相关指针了</p>
+<p>通过条件：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c">victim = last(bin);                              <span class="hljs-comment">// 取链尾</span><br>bck = victim-&gt;bk;                                <span class="hljs-comment">// ★ 完全信任 bk</span><br><span class="hljs-keyword">if</span> (bck-&gt;fd != victim) error(<span class="hljs-string">&quot;...corrupted&quot;</span>);    <span class="hljs-comment">// 唯一的检查</span><br>bin-&gt;bk = bck;                                   <span class="hljs-comment">// bck 成为新链尾</span><br>bck-&gt;fd = bin;<br></code></pre></td></tr></table></figure>
+
+<p>触发条件：</p>
+<p>一开始申请大堆块之后释放的时候进入的是unsoretdbin</p>
+<p>但是之后，再次申请大堆块也就是，不属于unsoretdbin中的话，就会被放进smallbin中。</p>
+<p>这个时候如果有堆溢出，修改其smallbin中的bk指针就可指向伪造的堆块就可以。</p>
+<p>然后就是伪造的两个堆块相互配合就可以</p>
+<p>通过就可以了</p>
+<p>然后调的那个是栈上的，所以之后栈溢出修改返回地址就可以。</p>
+<h3 id="House-of-Einherjar"><a href="#House-of-Einherjar" class="headerlink" title="House of Einherjar"></a>House of Einherjar</h3><p>额，看着好像 就只是修改堆块的pre_size大小和innuse位</p>
+<h3 id="house-of-storm"><a href="#house-of-storm" class="headerlink" title="house of storm"></a>house of storm</h3><p>关注两个地方：unsorted bin和large bin</p>
 <p>豆包一开始讲的啥啊</p>
 <p><a target="_blank" rel="noopener" href="https://xz.aliyun.com/news/12119">House Of Storm-先知社区</a></p>
 <p>第二次：</p>
@@ -1822,7 +1835,7 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
 
 <p>所以最终调用也就是说需要满足的是函数触发条件，第一个结构体中的mode为正，这样才能进入第二个，然后smallbin堆溢出修改第二个结构体中的先关参数，再伪造我们创建的假的vtable表，里面放入我们构造的system函数，之后flag再填入我们需要的参数，最后触发。</p>
 <p><a target="_blank" rel="noopener" href="https://www.cnblogs.com/ZIKH26/articles/16712469.html">关于house of orange(unsorted bin attack &amp;&amp;FSOP)的学习总结 - ZikH26 - 博客园</a></p>
-<!-- sync-hash: 214d521186c54aa96af5dda70afd5893e197d34ff9ef06b7f1b65c9958090766 -->
+<!-- sync-hash: 25293694dd1fb95d452e4eaec6259de3884260211a9a5b3d21873378b5e86b54 -->
 
                 
               </div>
@@ -1869,11 +1882,11 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
       
         <a href="/pwn-notes/tags/unlink/" class="print-no-link">#unlink</a>
       
-        <a href="/pwn-notes/tags/double-free/" class="print-no-link">#double-free</a>
+        <a href="/pwn-notes/tags/fastbin/" class="print-no-link">#fastbin</a>
       
         <a href="/pwn-notes/tags/unsorted-bin/" class="print-no-link">#unsorted-bin</a>
       
-        <a href="/pwn-notes/tags/fastbin/" class="print-no-link">#fastbin</a>
+        <a href="/pwn-notes/tags/double-free/" class="print-no-link">#double-free</a>
       
         <a href="/pwn-notes/tags/HouseOfForce/" class="print-no-link">#HouseOfForce</a>
       
@@ -1890,7 +1903,7 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
   <div class="license-box my-3">
     <div class="license-title">
       <div>汇编语言：</div>
-      <div>https://henan808.github.io/pwn-notes/2026/12/03/sync-typora-asm-65de1e22-741369/</div>
+      <div>https://henan808.github.io/pwn-notes/2026/12/11/sync-typora-asm-65de1e22-741369/</div>
     </div>
     <div class="license-meta">
       
@@ -1902,7 +1915,7 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
       
         <div class="license-meta-item license-meta-date">
           <div>发布于</div>
-          <div>2026年12月3日</div>
+          <div>2026年12月11日</div>
         </div>
       
       
@@ -1946,18 +1959,12 @@ A bit：非主 arena 标记（子线程 arena 置 1）</p>
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/pwn-notes/2026/12/04/sync-typora-pwn-how2heap-c67585/" title="HOW2HEAP">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">HOW2HEAP</span>
-                        <span class="visible-mobile">上一篇</span>
-                      </a>
-                    
                   </article>
                   <article class="post-next col-6">
                     
                     
-                      <a href="/pwn-notes/2026/11/25/sync-typora-pwn-528b35dc-1f2e3a/" title="挑战赛">
-                        <span class="hidden-mobile">挑战赛</span>
+                      <a href="/pwn-notes/2026/12/11/sync-typora-pwn-how2heap-c67585/" title="HOW2HEAP">
+                        <span class="hidden-mobile">HOW2HEAP</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
