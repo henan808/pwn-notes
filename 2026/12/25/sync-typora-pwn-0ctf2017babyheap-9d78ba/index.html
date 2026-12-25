@@ -22,7 +22,7 @@
     <meta name="description" content="看ai说只是修改两个小堆块，修改其中一个的size之后释放，使得两个小堆块进入unsortedbin 之后再次申请小的，其中一个被取出，另一个仍在unsortedbin中，之后查看内容，其fd和bk即是原始的数据区，当然是另一个小堆块，即可泄露出libc的相关地址  保护全开，或许堆题查看保护只是看它是多少位的 64位 ida查看关键函数  添加函数，限制size大小  编辑函数，这里可以自己">
 <meta property="og:type" content="article">
 <meta property="og:title" content="0ctf2017babyheap">
-<meta property="og:url" content="https://henan808.github.io/pwn-notes/2026/11/13/sync-typora-pwn-0ctf2017babyheap-9d78ba/index.html">
+<meta property="og:url" content="https://henan808.github.io/pwn-notes/2026/12/25/sync-typora-pwn-0ctf2017babyheap-9d78ba/index.html">
 <meta property="og:site_name" content="Pwn Notes">
 <meta property="og:description" content="看ai说只是修改两个小堆块，修改其中一个的size之后释放，使得两个小堆块进入unsortedbin 之后再次申请小的，其中一个被取出，另一个仍在unsortedbin中，之后查看内容，其fd和bk即是原始的数据区，当然是另一个小堆块，即可泄露出libc的相关地址  保护全开，或许堆题查看保护只是看它是多少位的 64位 ida查看关键函数  添加函数，限制size大小  编辑函数，这里可以自己">
 <meta property="og:locale" content="zh_CN">
@@ -62,8 +62,8 @@
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261017181610483.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261025153237158.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261025153511815.png">
-<meta property="article:published_time" content="2026-11-13T11:08:05.000Z">
-<meta property="article:modified_time" content="2026-12-11T02:16:47.300Z">
+<meta property="article:published_time" content="2026-12-25T02:36:34.000Z">
+<meta property="article:modified_time" content="2026-12-25T02:37:18.333Z">
 <meta property="article:author" content="henan808">
 <meta property="article:tag" content="unsorted-bin">
 <meta name="twitter:card" content="summary_large_image">
@@ -356,8 +356,8 @@
     
       <span class="post-meta">
         <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2026-11-13 19:08" pubdate>
-          2026-11-13 19:08
+        <time datetime="2026-12-25 10:36" pubdate>
+          2026-12-25 10:36
         </time>
       </span>
     
@@ -472,7 +472,7 @@
     
       
       
-        <a href="/pwn-notes/2026/11/13/sync-typora-pwn-0ctf2017babyheap-9d78ba/" title="0ctf2017babyheap"
+        <a href="/pwn-notes/2026/12/25/sync-typora-pwn-0ctf2017babyheap-9d78ba/" title="0ctf2017babyheap"
            class="list-group-item list-group-item-action
            active">
           <span class="category-post">0ctf2017babyheap</span>
@@ -739,7 +739,7 @@
     
       
       
-        <a href="/pwn-notes/2026/12/11/sync-typora-pwn-how2heap-c67585/" title="HOW2HEAP"
+        <a href="/pwn-notes/2026/12/25/sync-typora-pwn-how2heap-c67585/" title="HOW2HEAP"
            class="list-group-item list-group-item-action
            ">
           <span class="category-post">HOW2HEAP</span>
@@ -930,7 +930,7 @@
 <p>因为2号和4号都是</p>
 <p>所以直接通过修改2号来进行fd修改</p>
 <p><img src="/pwn-notes/images/notes/image-20261017171305470.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261017171305470"></p>
-<p>liubc居然弄错了，0a20空格和换行</p>
+<p>libc居然弄错了，0a20空格和换行</p>
 <p><img src="/pwn-notes/images/notes/image-20261017172724693.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261017172724693"></p>
 <p><img src="/pwn-notes/images/notes/image-20261017172815607.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261017172815607"></p>
 <p>也是成功指过去了</p>
@@ -960,7 +960,7 @@
 <p><img src="/pwn-notes/images/notes/image-20261025153511815.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261025153511815"></p>
 <p>简单的增加一个堆块，但是size并没有限制，然后增加内容。并且展示新增加的堆块的地址</p>
 <p>好吧其实是有限制的，只能读入50字节。</p>
-<!-- sync-hash: a73a51f93e41571aa7f7b576043f2372f1db9dbb80f8c9b5951c953535185638 -->
+<!-- sync-hash: 73c56314f304501d4af79112759ce29ff303a0b2781b426b05046171d494653f -->
 
                 
               </div>
@@ -1014,7 +1014,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>0ctf2017babyheap</div>
-      <div>https://henan808.github.io/pwn-notes/2026/11/13/sync-typora-pwn-0ctf2017babyheap-9d78ba/</div>
+      <div>https://henan808.github.io/pwn-notes/2026/12/25/sync-typora-pwn-0ctf2017babyheap-9d78ba/</div>
     </div>
     <div class="license-meta">
       
@@ -1026,7 +1026,7 @@
       
         <div class="license-meta-item license-meta-date">
           <div>发布于</div>
-          <div>2026年11月13日</div>
+          <div>2026年12月25日</div>
         </div>
       
       
@@ -1070,18 +1070,12 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/pwn-notes/2026/11/25/sync-typora-pwn-hitcon2018childrentcache-off-by-null-b2acde/" title="hitcon2018childrentcache（off by null）">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">hitcon2018childrentcache（off by null）</span>
-                        <span class="visible-mobile">上一篇</span>
-                      </a>
-                    
                   </article>
                   <article class="post-next col-6">
                     
                     
-                      <a href="/pwn-notes/2026/11/13/sync-typora-pwn-8350d48a-e9e857/" title="单身杯">
-                        <span class="hidden-mobile">单身杯</span>
+                      <a href="/pwn-notes/2026/12/25/sync-typora-pwn-how2heap-c67585/" title="HOW2HEAP">
+                        <span class="hidden-mobile">HOW2HEAP</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

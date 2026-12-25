@@ -22,7 +22,7 @@
     <meta name="description" content="2.23（部分）fastbin_dump123456789101112131415161718192021222324252627282930313233343536373839#include &lt;stdio.h&gt;#include &lt;stdlib.h&gt;#include &lt;assert.h&gt;int main()&#123;  fprintf(stderr, &amp;">
 <meta property="og:type" content="article">
 <meta property="og:title" content="HOW2HEAP">
-<meta property="og:url" content="https://henan808.github.io/pwn-notes/2026/12/11/sync-typora-pwn-how2heap-c67585/index.html">
+<meta property="og:url" content="https://henan808.github.io/pwn-notes/2026/12/25/sync-typora-pwn-how2heap-c67585/index.html">
 <meta property="og:site_name" content="Pwn Notes">
 <meta property="og:description" content="2.23（部分）fastbin_dump123456789101112131415161718192021222324252627282930313233343536373839#include &lt;stdio.h&gt;#include &lt;stdlib.h&gt;#include &lt;assert.h&gt;int main()&#123;  fprintf(stderr, &amp;">
 <meta property="og:locale" content="zh_CN">
@@ -70,6 +70,7 @@
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261028104602563.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261028104710928.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261028111924432.png">
+<meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261216101929356.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261028104836598.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261028104910324.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261028112954764.png">
@@ -189,14 +190,14 @@
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261128173825394.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261128174257086.png">
 <meta property="og:image" content="https://henan808.github.io/pwn-notes/images/notes/image-20261128174524079.png">
-<meta property="article:published_time" content="2026-12-11T02:13:53.000Z">
-<meta property="article:modified_time" content="2026-12-11T02:16:47.301Z">
+<meta property="article:published_time" content="2026-12-25T02:36:34.000Z">
+<meta property="article:modified_time" content="2026-12-25T02:37:18.334Z">
 <meta property="article:author" content="henan808">
 <meta property="article:tag" content="UAF">
 <meta property="article:tag" content="unlink">
+<meta property="article:tag" content="double-free">
 <meta property="article:tag" content="fastbin">
 <meta property="article:tag" content="unsorted-bin">
-<meta property="article:tag" content="double-free">
 <meta property="article:tag" content="HouseOfSpirit">
 <meta property="article:tag" content="IO-FILE">
 <meta property="article:tag" content="malloc-consolidate">
@@ -490,8 +491,8 @@
     
       <span class="post-meta">
         <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2026-12-11 10:13" pubdate>
-          2026-12-11 10:13
+        <time datetime="2026-12-25 10:36" pubdate>
+          2026-12-25 10:36
         </time>
       </span>
     
@@ -513,7 +514,7 @@
         
         
         
-          244 分钟
+          245 分钟
         
       </span>
     
@@ -606,7 +607,7 @@
     
       
       
-        <a href="/pwn-notes/2026/11/13/sync-typora-pwn-0ctf2017babyheap-9d78ba/" title="0ctf2017babyheap"
+        <a href="/pwn-notes/2026/12/25/sync-typora-pwn-0ctf2017babyheap-9d78ba/" title="0ctf2017babyheap"
            class="list-group-item list-group-item-action
            ">
           <span class="category-post">0ctf2017babyheap</span>
@@ -873,7 +874,7 @@
     
       
       
-        <a href="/pwn-notes/2026/12/11/sync-typora-pwn-how2heap-c67585/" title="HOW2HEAP"
+        <a href="/pwn-notes/2026/12/25/sync-typora-pwn-how2heap-c67585/" title="HOW2HEAP"
            class="list-group-item list-group-item-action
            active">
           <span class="category-post">HOW2HEAP</span>
@@ -1115,6 +1116,9 @@
 <p><img src="/pwn-notes/images/notes/image-20261028104710928.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261028104710928"></p>
 <p><img src="/pwn-notes/images/notes/image-20261028111924432.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261028111924432"></p>
 <p>然后申请的是0xf8大小的</p>
+<p>在这里就是申请的如果是其它大小的chunk，你修改一字节可能把它的size字段也修改了，所以这里就只是0x101</p>
+<p>就可以，修改完之后0x100还是0x100大小</p>
+<p><img src="/pwn-notes/images/notes/image-20261216101929356.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261216101929356"></p>
 <p><img src="/pwn-notes/images/notes/image-20261028104836598.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261028104836598"></p>
 <p><img src="/pwn-notes/images/notes/image-20261028104910324.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261028104910324"></p>
 <p>接下来直接溢出</p>
@@ -1453,7 +1457,7 @@
 <p><img src="/pwn-notes/images/notes/image-20261128173825394.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261128173825394"></p>
 <p><img src="/pwn-notes/images/notes/image-20261128174257086.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261128174257086"></p>
 <p><img src="/pwn-notes/images/notes/image-20261128174524079.png" srcset="/pwn-notes/img/loading.gif" lazyload alt="image-20261128174524079"></p>
-<!-- sync-hash: 2704178eafd1307b79a088b48aec8d3d71155ce0a71a04d337ac259152eaf864 -->
+<!-- sync-hash: 76610511a2ae685eeed7dc6c26b5bab85ef8f381e853d3d83602c94b2b945a1c -->
 
                 
               </div>
@@ -1498,11 +1502,11 @@
       
         <a href="/pwn-notes/tags/unlink/" class="print-no-link">#unlink</a>
       
+        <a href="/pwn-notes/tags/double-free/" class="print-no-link">#double-free</a>
+      
         <a href="/pwn-notes/tags/fastbin/" class="print-no-link">#fastbin</a>
       
         <a href="/pwn-notes/tags/unsorted-bin/" class="print-no-link">#unsorted-bin</a>
-      
-        <a href="/pwn-notes/tags/double-free/" class="print-no-link">#double-free</a>
       
         <a href="/pwn-notes/tags/HouseOfSpirit/" class="print-no-link">#HouseOfSpirit</a>
       
@@ -1521,7 +1525,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>HOW2HEAP</div>
-      <div>https://henan808.github.io/pwn-notes/2026/12/11/sync-typora-pwn-how2heap-c67585/</div>
+      <div>https://henan808.github.io/pwn-notes/2026/12/25/sync-typora-pwn-how2heap-c67585/</div>
     </div>
     <div class="license-meta">
       
@@ -1533,7 +1537,7 @@
       
         <div class="license-meta-item license-meta-date">
           <div>发布于</div>
-          <div>2026年12月11日</div>
+          <div>2026年12月25日</div>
         </div>
       
       
@@ -1577,9 +1581,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/pwn-notes/2026/12/11/sync-typora-asm-65de1e22-741369/" title="汇编语言：">
+                      <a href="/pwn-notes/2026/12/25/sync-typora-pwn-0ctf2017babyheap-9d78ba/" title="0ctf2017babyheap">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">汇编语言：</span>
+                        <span class="hidden-mobile">0ctf2017babyheap</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -1587,8 +1591,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/pwn-notes/2026/12/04/sync-typora-pwn-hitcontrainingbamboobox-1e88c6/" title="hitcontrainingbamboobox">
-                        <span class="hidden-mobile">hitcontrainingbamboobox</span>
+                      <a href="/pwn-notes/2026/12/11/sync-typora-asm-65de1e22-741369/" title="汇编语言：">
+                        <span class="hidden-mobile">汇编语言：</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

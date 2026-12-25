@@ -335,6 +335,156 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
+        <a href="/pwn-notes/2026/12/25/sync-typora-pwn-0ctf2017babyheap-9d78ba/" target="_self">
+          0ctf2017babyheap
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/12/25/sync-typora-pwn-0ctf2017babyheap-9d78ba/" target="_self">
+        <div>
+          看ai说只是修改两个小堆块，修改其中一个的size之后释放，使得两个小堆块进入unsortedbin 之后再次申请小的，其中一个被取出，另一个仍在unsortedbin中，之后查看内容，其fd和bk即是原始的数据区，当然是另一个小堆块，即可泄露出libc的相关地址  保护全开，或许堆题查看保护只是看它是多少位的 64位 ida查看关键函数  添加函数，限制size大小  编辑函数，这里可以自己
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-12-25 10:36" pubdate>
+              2026-12-25
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/" class="category-chain-item">题目复现</a>
+  
+  
+    <span>></span>
+    
+  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/0CTF/" class="category-chain-item">0CTF</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
+        <a href="/pwn-notes/2026/12/25/sync-typora-pwn-how2heap-c67585/" target="_self">
+          HOW2HEAP
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/12/25/sync-typora-pwn-how2heap-c67585/" target="_self">
+        <div>
+          2.23（部分）fastbin_dump123456789101112131415161718192021222324252627282930313233343536373839#include &lt;stdio.h&gt;#include &lt;stdlib.h&gt;#include &lt;assert.h&gt;int main()&#123;  fprintf(stderr, &
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2026-12-25 10:36" pubdate>
+              2026-12-25
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/" class="category-chain-item">题目复现</a>
+  
+  
+    <span>></span>
+    
+  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/how2heap/" class="category-chain-item">how2heap</a>
+  
+  
+
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/pwn-notes/tags/UAF/">#UAF</a>
+            
+              <a href="/pwn-notes/tags/unlink/">#unlink</a>
+            
+              <a href="/pwn-notes/tags/double-free/">#double-free</a>
+            
+              <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
+            
+              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
+            
+              <a href="/pwn-notes/tags/HouseOfSpirit/">#HouseOfSpirit</a>
+            
+              <a href="/pwn-notes/tags/IO-FILE/">#IO-FILE</a>
+            
+              <a href="/pwn-notes/tags/malloc-consolidate/">#malloc-consolidate</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
         <a href="/pwn-notes/2026/12/11/sync-typora-asm-65de1e22-741369/" target="_self">
           汇编语言：
         </a>
@@ -395,97 +545,15 @@
             
               <a href="/pwn-notes/tags/unlink/">#unlink</a>
             
+              <a href="/pwn-notes/tags/double-free/">#double-free</a>
+            
               <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
             
               <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
-            
-              <a href="/pwn-notes/tags/double-free/">#double-free</a>
             
               <a href="/pwn-notes/tags/HouseOfForce/">#HouseOfForce</a>
             
               <a href="/pwn-notes/tags/one-gadget/">#one-gadget</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/pwn-notes/2026/12/11/sync-typora-pwn-how2heap-c67585/" target="_self">
-          HOW2HEAP
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/12/11/sync-typora-pwn-how2heap-c67585/" target="_self">
-        <div>
-          2.23（部分）fastbin_dump123456789101112131415161718192021222324252627282930313233343536373839#include &lt;stdio.h&gt;#include &lt;stdlib.h&gt;#include &lt;assert.h&gt;int main()&#123;  fprintf(stderr, &
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-12-11 10:13" pubdate>
-              2026-12-11
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/" class="category-chain-item">题目复现</a>
-  
-  
-    <span>></span>
-    
-  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/how2heap/" class="category-chain-item">how2heap</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/pwn-notes/tags/UAF/">#UAF</a>
-            
-              <a href="/pwn-notes/tags/unlink/">#unlink</a>
-            
-              <a href="/pwn-notes/tags/fastbin/">#fastbin</a>
-            
-              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
-            
-              <a href="/pwn-notes/tags/double-free/">#double-free</a>
-            
-              <a href="/pwn-notes/tags/HouseOfSpirit/">#HouseOfSpirit</a>
-            
-              <a href="/pwn-notes/tags/IO-FILE/">#IO-FILE</a>
-            
-              <a href="/pwn-notes/tags/malloc-consolidate/">#malloc-consolidate</a>
             
           </div>
         
@@ -783,9 +851,9 @@
             
               <a href="/pwn-notes/tags/UAF/">#UAF</a>
             
-              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
-            
               <a href="/pwn-notes/tags/double-free/">#double-free</a>
+            
+              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
             
               <a href="/pwn-notes/tags/free-hook/">#free-hook</a>
             
@@ -997,77 +1065,9 @@
           <div class="post-meta">
             <i class="iconfont icon-tags"></i>
             
-              <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
-            
               <a href="/pwn-notes/tags/double-free/">#double-free</a>
             
               <a href="/pwn-notes/tags/off-by-null/">#off-by-null</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/pwn-notes/2026/11/13/sync-typora-pwn-0ctf2017babyheap-9d78ba/" target="_self">
-          0ctf2017babyheap
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/pwn-notes/2026/11/13/sync-typora-pwn-0ctf2017babyheap-9d78ba/" target="_self">
-        <div>
-          看ai说只是修改两个小堆块，修改其中一个的size之后释放，使得两个小堆块进入unsortedbin 之后再次申请小的，其中一个被取出，另一个仍在unsortedbin中，之后查看内容，其fd和bk即是原始的数据区，当然是另一个小堆块，即可泄露出libc的相关地址  保护全开，或许堆题查看保护只是看它是多少位的 64位 ida查看关键函数  添加函数，限制size大小  编辑函数，这里可以自己
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-11-13 19:08" pubdate>
-              2026-11-13
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/" class="category-chain-item">题目复现</a>
-  
-  
-    <span>></span>
-    
-  <a href="/pwn-notes/categories/%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/0CTF/" class="category-chain-item">0CTF</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
             
               <a href="/pwn-notes/tags/unsorted-bin/">#unsorted-bin</a>
             
