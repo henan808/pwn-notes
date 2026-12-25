@@ -1,6 +1,6 @@
 ---
 title: "HOW2HEAP"
-date: 2026-12-11 10:13:53
+date: 2026-12-25 10:36:34
 categories:
   - "题目复现"
   - "how2heap"
@@ -419,6 +419,12 @@ gcc -g -O0 -o 1 1.c
 ![image-20261028111924432](/pwn-notes/images/notes/image-20261028111924432.png)
 
 然后申请的是0xf8大小的
+
+在这里就是申请的如果是其它大小的chunk，你修改一字节可能把它的size字段也修改了，所以这里就只是0x101
+
+就可以，修改完之后0x100还是0x100大小
+
+![image-20261216101929356](/pwn-notes/images/notes/image-20261216101929356.png)
 
 ![image-20261028104836598](/pwn-notes/images/notes/image-20261028104836598.png)
 
@@ -2078,4 +2084,4 @@ Unsortedbin攻击前
 
 ![image-20261128174524079](/pwn-notes/images/notes/image-20261128174524079.png)
 
-<!-- sync-hash: 2704178eafd1307b79a088b48aec8d3d71155ce0a71a04d337ac259152eaf864 -->
+<!-- sync-hash: 76610511a2ae685eeed7dc6c26b5bab85ef8f381e853d3d83602c94b2b945a1c -->

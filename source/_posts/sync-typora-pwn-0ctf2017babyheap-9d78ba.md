@@ -1,6 +1,6 @@
 ---
 title: "0ctf2017babyheap"
-date: 2026-11-13 19:08:05
+date: 2026-12-25 10:36:34
 categories:
   - "题目复现"
   - "0CTF"
@@ -161,7 +161,7 @@ ida查看关键函数
 
 ![image-20261017171305470](/pwn-notes/images/notes/image-20261017171305470.png)
 
-liubc居然弄错了，0a20空格和换行
+libc居然弄错了，0a20空格和换行
 
 ![image-20261017172724693](/pwn-notes/images/notes/image-20261017172724693.png)
 
@@ -296,4 +296,4 @@ r.interactive()
 
 好吧其实是有限制的，只能读入50字节。
 
-<!-- sync-hash: a73a51f93e41571aa7f7b576043f2372f1db9dbb80f8c9b5951c953535185638 -->
+<!-- sync-hash: 73c56314f304501d4af79112759ce29ff303a0b2781b426b05046171d494653f -->
